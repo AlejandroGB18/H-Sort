@@ -2,16 +2,18 @@
 pruebas_perfiles.py — comprueba H-Sort (perfiles.py)
 =====================================================
 
-    python pruebas_perfiles.py            # pruebas sintéticas (rápidas, no necesitan nada)
-    python pruebas_perfiles.py --videos   # + pruebas con los videos CCTV (necesitan ../cctv_*.mp4 y las cachés de detecciones)
+    python h_sort/pruebas_perfiles.py            # pruebas sintéticas (rápidas, no necesitan nada)
+    python h_sort/pruebas_perfiles.py --videos   # + pruebas con videos CCTV (necesitan los datos locales, ver DATOS)
 
 1. Sintéticas: el selftest de Homo-Sort v3; perfil `dron` == TrackerHomoSort; C7; profundidad; autocalibración.
 2. Con videos:
    a) perfil `dron` == TrackerHomoSort (D42) en los 4 videos: mismas cajas, IDs, clases y marcas de movimiento.
    b) Regresión de C7: perfil `cctv` (con agnosticidad encendida y sin profundidad) == la corrida `caja_abierta_c7_estricto`
-      de demo_personas_homo_sort_c7.ipynb.
-   c) Regresión de la profundidad: perfil `cctv` sin C7 == la variante `linea_2s` de prueba_mov_perspectiva.ipynb.
+      de demo_personas_homo_sort_c7.ipynb (historial del repo, PR #1).
+   c) Regresión de la profundidad: perfil `cctv` sin C7 == la variante `linea_2s` de prueba_mov_perspectiva.ipynb (PR #2).
+   Las pruebas que no encuentran sus datos se omiten.
 """
+import os
 import pickle
 import sys
 from pathlib import Path
@@ -26,6 +28,10 @@ from perfiles import ConfigHSort, TrackerHSort, config_perfil, crear_tracker, es
 
 AQUI = Path(__file__).resolve().parent
 RAIZ = AQUI.parent
+# Datos locales (no están en el repo): videos cctv_*.mp4 y las salidas/cachés de las pruebas que dieron origen al perfil.
+# Por defecto en <repo>/_local; se puede cambiar con la variable de entorno HSORT_DATOS.
+DATOS = Path(os.environ.get("HSORT_DATOS", RAIZ / "_local"))
+HISTORIAL = DATOS / "historial"
 NOMBRES = {0: "person"}
 
 
@@ -114,8 +120,8 @@ def prueba_sinteticas():
 # ======================================================================
 # 2 · Pruebas con videos
 # ======================================================================
-VIDEOS = {n: RAIZ / f"{n}.mp4" for n in ("cctv_1", "cctv_2", "cctv_3", "cctv_4")}
-CACHE = RAIZ / "salidas_pruebas"
+VIDEOS = {n: DATOS / "videos" / f"{n}.mp4" for n in ("cctv_1", "cctv_2", "cctv_3", "cctv_4")}
+CACHE = HISTORIAL / "salidas_pruebas"
 
 
 def correr_video(n, trk, dets):
@@ -149,7 +155,7 @@ def prueba_videos():
 
     # b) regresión C7 contra el demo (caja_abierta_c7_estricto: agnosticidad ENCENDIDA, sin profundidad)
     for n in ("cctv_1", "cctv_2"):
-        ref_p = RAIZ / "salidas" / "caja_abierta_c7_estricto" / f"{n}_homo_sort_oc_tracks.csv"
+        ref_p = HISTORIAL / "salidas" / "caja_abierta_c7_estricto" / f"{n}_homo_sort_oc_tracks.csv"
         if n not in dets or not ref_p.exists():
             continue
         ref = pd.read_csv(ref_p)
@@ -160,7 +166,7 @@ def prueba_videos():
         print(f"  b) {n}: C7 estricta idéntica al demo ({len(out)} filas, {out.id.nunique()} IDs)")
 
     # c) regresión de la profundidad contra prueba_mov_perspectiva (linea_2s: sin C7, agnosticidad apagada)
-    res_p = RAIZ / "salidas_mov_perspectiva" / "resumen.csv"
+    res_p = HISTORIAL / "salidas_mov_perspectiva" / "resumen.csv"
     if res_p.exists():
         res = pd.read_csv(res_p)
         for n, d in dets.items():

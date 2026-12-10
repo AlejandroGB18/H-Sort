@@ -2,7 +2,17 @@
 
 Fuente única de las decisiones del perfil. El perfil base (dron, UAVDT, D42) **no cambia**.
 
-**Implementado** en `h_sort/perfiles.py` (`crear_tracker(fps, perfil="cctv")`), con pruebas en `h_sort/pruebas_perfiles.py` (ver `h_sort/README.md`).
+**Implementado** en `h_sort/perfiles.py` (`crear_tracker(fps, perfil="cctv")`), con pruebas en `h_sort/pruebas_perfiles.py`. Uso: ver el `README.md` de la raíz.
+
+**De dónde sale la evidencia:** los notebooks y resúmenes citados abajo ya no están en `main` (se sacaron para dejar el repo limpio), pero siguen en el historial del repo:
+
+| Notebook / resumen | Commit | PR |
+|---|---|---|
+| `demo_personas_homo_sort*.ipynb`, `pruebas_cctv.ipynb`, `resumen_pruebas_cctv.md` | `5c3244a` | #1 |
+| `prueba_h_cctv.ipynb`, `resumen_prueba_h.md` | `33d5ef6` | #1 |
+| `prueba_mov_perspectiva.ipynb`, `resumen_mov_perspectiva.md` | `52c0e3e` | #2 |
+
+Por ejemplo: `git show 52c0e3e:resumen_mov_perspectiva.md`. Todo es revisión visual en 4 videos CCTV, sin anotaciones.
 
 Última actualización: 2026-12-10.
 

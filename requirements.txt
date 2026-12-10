@@ -1,0 +1,6 @@
+# H-Sort (tracker)
+numpy>=1.24
+scipy>=1.10
+opencv-python>=4.8
+# solo para h_sort/pruebas_perfiles.py
+pandas>=2.0
