@@ -1,0 +1,9 @@
+video,variante,ids,cortos_1s,largos_3s,vida_mediana,filas,coincide_con_la_otra
+cctv_1,H estimada,17,6,8,46.0,1631,1.0
+cctv_1,H identidad,17,6,8,46.0,1631,1.0
+cctv_2,H estimada,55,33,9,41.0,4227,0.974
+cctv_2,H identidad,55,32,8,41.0,4229,0.973
+cctv_3,H estimada,42,14,11,38.0,2231,0.994
+cctv_3,H identidad,43,16,11,38.0,2229,0.995
+cctv_4,H estimada,93,20,46,72.0,9938,0.999
+cctv_4,H identidad,93,19,46,72.0,9941,0.999

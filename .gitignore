@@ -1,0 +1,19 @@
+# Imágenes y videos de personas reales: nunca al repo (es público)
+*.mp4
+*.mov
+*.avi
+*.jpg
+*.jpeg
+*.png
+
+# Cachés y pesos
+*.pkl
+*.pt
+*.pth
+*.pth.tar
+modelos/
+
+# Sistema y Jupyter
+.DS_Store
+.ipynb_checkpoints/
+__pycache__/
