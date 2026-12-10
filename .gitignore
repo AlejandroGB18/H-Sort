@@ -17,3 +17,6 @@ modelos/
 .DS_Store
 .ipynb_checkpoints/
 __pycache__/
+
+# Archivo local (pruebas anteriores, videos de salida, cachés): fuera del repo
+_local/
