@@ -95,7 +95,7 @@ Con `--videos`, además, se repiten con los videos CCTV y los resultados de las 
 - **El perfil CCTV no está validado con anotaciones:** sus valores salen de una revisión visual en 4 videos (ver `docs/perfil_cctv.md`).
 - **Es solo tracker:** la calidad depende mucho del detector. Con YOLO entrenado en COCO, las personas que caminan muy juntas pueden salir como una sola caja; un detector entrenado con multitudes (CrowdHuman) debería ayudar, pero no está probado.
 - **Sin apariencia (ReID):** en cruces y oclusiones largas puede cambiar el ID.
-- **La agnosticidad (objetos sin clase) está apagada en CCTV:** tal como está, no funciona con cámara fija.
+- **La agnosticidad (objetos en movimiento sin clase) está apagada en CCTV:** ni la versión del dron ni un modelo de fondo recuperan objetos desconocidos en escenas CCTV (ver `docs/perfil_cctv.md`). Si necesitas seguir objetos que no son personas (bicicletas, coches, maletas…), **amplía las clases de tu detector**: el tracker sigue cualquier clase que reciba.
 
 ## Origen
 
